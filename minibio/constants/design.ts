@@ -1,3 +1,5 @@
+import { Platform, ViewStyle } from 'react-native';
+
 export const COLORS = {
   text: '#0b1220',
   heading: '#0b1a44',
@@ -28,10 +30,23 @@ export const RADIUS = {
   xl: 20,
 };
 
-export const SHADOW = {
+type ShadowStyle = ViewStyle & { boxShadow?: string };
+
+const baseShadow: ShadowStyle = {
   shadowColor: 'rgba(0,0,0,0.2)',
   shadowOpacity: 0.12,
-  shadowOffset: { width: 0, height: 12 },
   shadowRadius: 24,
   elevation: 6,
 };
+
+const nativeShadow: ShadowStyle = {
+  ...baseShadow,
+  shadowOffset: { width: 0, height: 12 },
+};
+
+const webShadow: ShadowStyle = {
+  ...baseShadow,
+  boxShadow: '0 12px 30px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.04)',
+};
+
+export const CARD_SHADOW: ShadowStyle = Platform.OS === 'web' ? webShadow : nativeShadow;

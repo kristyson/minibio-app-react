@@ -1,11 +1,17 @@
 import { ReactNode } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
-import { COLORS, RADIUS, SHADOW, SPACING } from '../constants/design';
+import { SafeAreaView, ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
+import { CARD_SHADOW, COLORS, RADIUS, SPACING } from '../constants/design';
 import { StatusBar } from 'expo-status-bar';
 
 interface ScreenShellProps {
   children: ReactNode;
 }
+
+type ScreenShellStyles = {
+  safeArea: ViewStyle;
+  scrollContainer: ViewStyle;
+  card: ViewStyle & { boxShadow?: string };
+};
 
 export function ScreenShell({ children }: ScreenShellProps) {
   return (
@@ -21,7 +27,7 @@ export function ScreenShell({ children }: ScreenShellProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create<ScreenShellStyles>({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.appBg,
@@ -40,6 +46,6 @@ const styles = StyleSheet.create({
     padding: SPACING.xl,
     borderWidth: 1,
     borderColor: COLORS.border,
-    ...SHADOW,
+    ...CARD_SHADOW,
   },
 });
